@@ -1,6 +1,7 @@
 package id.my.javrocksmp.totem.mixin;
 
 import id.my.javrocksmp.totem.JavRockTotemClient;
+import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.hud.InGameHud;
 import net.minecraft.client.render.RenderTickCounter;
@@ -18,7 +19,7 @@ public class InGameHudMixin {
 
     @Inject(method = "render", at = @At("TAIL"))
     private void javrock$renderTotemPhotoOverlay(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
-        float progress = JavRockTotemClient.getReviveProgress(tickCounter.getTickDelta(true));
+        float progress = JavRockTotemClient.getReviveProgress(tickCounter.getDynamicDeltaTicks());
         if (progress <= 0.0f) return;
 
         int width = context.getScaledWindowWidth();
@@ -28,8 +29,12 @@ public class InGameHudMixin {
         int y = (height - size) / 2 + (int) ((1.0f - progress) * 24.0f);
 
         context.drawTexture(
+            RenderPipelines.GUI_TEXTURED,
             JavRockTotemClient.TOTEM_PHOTO_TEXTURE,
-            x, y, 0.0f, 0.0f, size, size, size, size
+            x, y,
+            0.0f, 0.0f,
+            size, size,
+            size, size
         );
     }
 }
