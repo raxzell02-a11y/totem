@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "javrock_totem_overlay",
+  "version": "${version}",
+  "name": "JavRock Totem Overlay",
+  "description": "Triggers custom revive photo HUD animation when Totem of Undying activates on Fabric 1.21.11.",
+  "authors": [
+    "xevelx"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "id.my.javrocksmp.totem.JavRockTotemClient"
+    ]
+  },
+  "mixins": [
+    "javrock_totem_overlay.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  }
+}
